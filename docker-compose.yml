@@ -1,0 +1,20 @@
+services:
+  fe:
+    image: david8386/klive-fe
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: klive-fe
+    ports:
+      - "${NEXT_PORT}:${NEXT_PORT}"
+    environment:
+      - NODE_ENV=${NODE_ENV:-production}
+      - PORT=${NEXT_PORT}
+    restart: unless-stopped
+    networks:
+      - klive-network
+
+networks:
+  klive-network:
+    external: true
+    name: klive-network

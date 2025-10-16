@@ -1,0 +1,49 @@
+/* Container chứa iframe */
+.iframeContainer {
+  height: 600px;
+  width: 400px;
+  display: none;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background-color: white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: all 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+}
+
+.iframeContainer.open {
+  display: block;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: slideInUp 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.iframeContainer.closing {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  animation: slideOutDown 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+}

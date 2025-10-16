@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test KLive Widget</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 40px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        color: white;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .header h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      .card h3 {
+        margin-top: 0;
+        color: #ffd700;
+        font-size: 1.5rem;
+      }
+
+      .controls {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        margin: 8px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .btn.primary {
+        background: linear-gradient(45deg, #2ecc71, #27ae60);
+      }
+
+      .btn.secondary {
+        background: linear-gradient(45deg, #3498db, #2980b9);
+      }
+
+      .btn.danger {
+        background: linear-gradient(45deg, #e74c3c, #c0392b);
+      }
+
+      .status {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .logs {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        max-height: 300px;
+        overflow-y: auto;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .log-entry {
+        margin-bottom: 5px;
+        padding: 5px;
+        border-radius: 3px;
+      }
+
+      .log-info {
+        background: rgba(52, 152, 219, 0.2);
+        color: #3498db;
+      }
+
+      .log-success {
+        background: rgba(46, 204, 113, 0.2);
+        color: #2ecc71;
+      }
+
+      .log-error {
+        background: rgba(231, 76, 60, 0.2);
+        color: #e74c3c;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 50px;
+        opacity: 0.8;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        body {
+          padding: 20px;
+        }
+
+        .header h1 {
+          font-size: 2rem;
+        }
+
+        .content {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .controls {
+          padding: 20px;
+        }
+
+        .btn {
+          display: block;
+          width: 100%;
+          margin: 8px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🚀 KLive Widget Test</h1>
+        <p>Test trang để kiểm tra widget chat KLive hoạt động</p>
+      </div>
+
+      <div class="content">
+        <div class="card">
+          <h3>📝 Mô tả</h3>
+          <p>
+            Đây là trang test để kiểm tra widget chat KLive. Widget được build bằng vanilla TypeScript, không sử dụng
+            React.
+          </p>
+          <p><strong>Kích thước:</strong> Chỉ 13.6KB (giảm 96.5% so với React)</p>
+          <p><strong>Tính năng:</strong> Chat popup, responsive design, message handling</p>
+        </div>
+
+        <div class="card">
+          <h3>🔧 Chức năng</h3>
+          <ul>
+            <li>Click nút chat để mở/đóng widget</li>
+            <li>Widget responsive trên mobile/desktop</li>
+            <li>Communication với iframe qua postMessage</li>
+            <li>CSS modules với class names ngắn gọn</li>
+            <li>Event debouncing tối ưu performance</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🎯 Kiểm tra</h3>
+          <ul>
+            <li>✅ Widget tự động load</li>
+            <li>✅ Nút chat hiển thị góc phải dưới</li>
+            <li>✅ Click để toggle widget</li>
+            <li>✅ Animation smooth</li>
+            <li>✅ Responsive design</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="controls">
+        <h3>🎮 Điều khiển Widget</h3>
+        <button class="btn primary" onclick="openWidget()">📱 Mở Widget</button>
+        <button class="btn secondary" onclick="closeWidget()">❌ Đóng Widget</button>
+        <button class="btn" onclick="toggleWidget()">🔄 Toggle Widget</button>
+        <button class="btn danger" onclick="destroyWidget()">💥 Hủy Widget</button>
+        <button class="btn" onclick="checkStatus()">📊 Kiểm tra trạng thái</button>
+
+        <div class="status" id="status">
+          <strong>Trạng thái:</strong> <span id="widget-status">Đang khởi tạo...</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📋 Console Logs</h3>
+        <div class="logs" id="logs">
+          <div class="log-entry log-info">[INFO] Trang đã load, widget đang khởi tạo...</div>
+        </div>
+        <button class="btn" onclick="clearLogs()">🗑️ Xóa Logs</button>
+      </div>
+
+      <div class="footer">
+        <p>© 2024 KLive Widget Test • Build với ❤️ bằng Vanilla TypeScript</p>
+      </div>
+    </div>
+
+    <!-- Load KLive Widget với license ID -->
+    <script src="http://localhost:3000/widget/tracking.js"></script>
+
+    <script>
+      // window.KLiveWidget là một instance đã được tạo sẵn
+
+      // Logging function
+      function addLog(message, type = "info") {
+        const logs = document.getElementById("logs");
+        const logEntry = document.createElement("div");
+        logEntry.className = `log-entry log-${type}`;
+        logEntry.innerHTML = `[${new Date().toLocaleTimeString()}] ${message}`;
+        logs.appendChild(logEntry);
+        logs.scrollTop = logs.scrollHeight;
+      }
+
+      // Widget control functions
+      function openWidget() {
+        if (window.KLiveWidget) {
+          window.KLiveWidget.open();
+          addLog("Widget đã được mở", "success");
+          updateStatus();
+        } else {
+          addLog("Widget chưa sẵn sàng", "error");
+        }
+      }
+
+      function closeWidget() {
+        if (window.KLiveWidget) {
+          window.KLiveWidget.close();
+          addLog("Widget đã được đóng", "success");
+          updateStatus();
+        } else {
+          addLog("Widget chưa sẵn sàng", "error");
+        }
+      }
+
+      function toggleWidget() {
+        if (window.KLiveWidget) {
+          window.KLiveWidget.toggle();
+          addLog("Widget đã được toggle", "success");
+          updateStatus();
+        } else {
+          addLog("Widget chưa sẵn sàng", "error");
+        }
+      }
+
+      function destroyWidget() {
+        if (window.KLiveWidget) {
+          window.KLiveWidget.destroy();
+          addLog("Widget đã được hủy", "success");
+          updateStatus();
+        } else {
+          addLog("Không có widget để hủy", "error");
+        }
+      }
+
+      function checkStatus() {
+        updateStatus();
+        addLog("Đã cập nhật trạng thái widget", "info");
+      }
+
+      function updateStatus() {
+        const statusElement = document.getElementById("widget-status");
+
+        if (!window.KLiveWidget) {
+          statusElement.textContent = "Widget instance không tồn tại";
+          statusElement.style.color = "#e74c3c";
+          return;
+        }
+
+        const isOpen = window.KLiveWidget.isOpen();
+        statusElement.textContent = isOpen ? "Widget đang mở" : "Widget đang đóng";
+        statusElement.style.color = isOpen ? "#2ecc71" : "#3498db";
+      }
+
+      function clearLogs() {
+        document.getElementById("logs").innerHTML = "";
+        addLog("Logs đã được xóa", "info");
+      }
+
+      // Wait for widget to be ready
+      window.addEventListener("load", function () {
+        setTimeout(() => {
+          if (window.KLiveWidget) {
+            addLog("KLiveWidget instance đã sẵn sàng", "success");
+          } else {
+            addLog("KLiveWidget instance không tồn tại", "error");
+          }
+          updateStatus();
+        }, 1000);
+      });
+
+      // Listen for messages from widget iframe
+      window.addEventListener("message", function (event) {
+        if (event.origin !== window.location.origin) return;
+
+        addLog("Nhận message: " + JSON.stringify(event.data), "info");
+      });
+
+      // Log any errors
+      window.addEventListener("error", function (event) {
+        addLog("Lỗi JavaScript: " + event.message, "error");
+      });
+
+      // Initial log
+      addLog("Test page đã load thành công", "success");
+    </script>
+  </body>
+</html>

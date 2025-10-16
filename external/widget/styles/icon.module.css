@@ -1,0 +1,50 @@
+/* Icon */
+.icon {
+  width: 24px;
+  height: 24px;
+  color: white;
+}
+
+.icon.small {
+  width: 16px;
+  height: 16px;
+}
+
+/* Mobile Small (320px - 480px) */
+@media (max-width: 480px) {
+  .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .icon.small {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Mobile Large & Tablet Portrait (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .icon.small {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Desktop XL (1441px+) */
+@media (min-width: 1441px) {
+  .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .icon.small {
+    width: 18px;
+    height: 18px;
+  }
+}

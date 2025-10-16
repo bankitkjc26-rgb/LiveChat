@@ -1,0 +1,83 @@
+/* Chat button animation */
+.bubble {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform, opacity;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  padding: 0px;
+  overflow: hidden;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.bubble.hidden {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  display: none !important;
+}
+
+.bubble:not(.hidden) {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  display: flex !important;
+}
+
+/* Hover effects */
+.bubble:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.bubble:active {
+  transform: scale(0.95);
+}
+
+/* Chat button animation */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform, opacity;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.bar.hidden {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  display: none !important;
+}
+
+.bar:not(.hidden) {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  display: flex !important;
+}
+
+/* Hover effects */
+.bar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.bar:active {
+  transform: scale(0.95);
+}
